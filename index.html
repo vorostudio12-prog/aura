@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aura Tasks</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <div id="app">
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen active">
+      <div class="auth-bg"></div>
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="logo-orb"></div>
+          <h1>Aura Tasks</h1>
+          <p>Your tasks, your vibe.</p>
+        </div>
+        <button id="google-signin-btn" class="google-btn">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"/>
+          Continue with Google
+        </button>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-screen" class="screen">
+
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="user-avatar" id="user-avatar"></div>
+          <div>
+            <div class="greeting" id="greeting">Good morning</div>
+            <div class="username" id="username">User</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="vibe-btn" title="Change Vibe">
+            <i class="fa fa-palette"></i>
+          </button>
+          <button class="icon-btn" id="signout-btn" title="Sign Out">
+            <i class="fa fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-num" id="total-tasks">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="done-tasks">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="pending-tasks">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="overdue-tasks">0</span>
+          <span class="stat-label">Overdue</span>
+        </div>
+      </div>
+
+      <!-- List Tabs -->
+      <div class="lists-bar" id="lists-bar">
+        <div class="list-tab active" data-list="default">My Tasks</div>
+        <button class="add-list-btn" id="add-list-btn"><i class="fa fa-plus"></i></button>
+      </div>
+
+      <!-- Tasks Board -->
+      <div class="board" id="board"></div>
+
+      <!-- FAB -->
+      <button class="fab" id="fab"><i class="fa fa-plus"></i></button>
+
+    </div>
+
+    <!-- Vibe Panel -->
+    <div class="panel-overlay" id="vibe-overlay">
+      <div class="panel" id="vibe-panel">
+        <div class="panel-header">
+          <h2>Choose Your Aura</h2>
+          <button class="close-btn" id="close-vibe"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="vibes-grid" id="vibes-grid"></div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div class="panel-overlay" id="task-overlay">
+      <div class="panel" id="task-panel">
+        <div class="panel-header">
+          <h2 id="task-modal-title">New Task</h2>
+          <button class="close-btn" id="close-task"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="task-form">
+          <input type="text" id="task-title" placeholder="Task title" class="form-input"/>
+          <textarea id="task-notes" placeholder="Notes (optional)" class="form-input form-textarea"></textarea>
+          <input type="datetime-local" id="task-due" class="form-input"/>
+          <div class="subtasks-section">
+            <div class="subtasks-header">
+              <span>Subtasks</span>
+              <button class="add-subtask-btn" id="add-subtask-btn"><i class="fa fa-plus"></i> Add</button>
+            </div>
+            <div id="subtasks-list"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-secondary" id="delete-task-btn" style="display:none">Delete</button>
+            <button class="btn-primary" id="save-task-btn">Save Task</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add List Modal -->
+    <div class="panel-overlay" id="list-overlay">
+      <div class="panel small-panel" id="list-panel">
+        <div class="panel-header">
+          <h2>New List</h2>
+          <button class="close-btn" id="close-list"><i class="fa fa-times"></i></button>
+        </div>
+        <input type="text" id="list-name-input" placeholder="List name" class="form-input"/>
+        <button class="btn-primary" id="save-list-btn">Create List</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
